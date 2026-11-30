@@ -1,7 +1,11 @@
 package com.example;
 
 public abstract class Employee {
-    
+
+     //abstract class employee, manages employee information and allows for extension
+    //if multiple employee types are added. this abstract class contains the basic 
+    //necessary information for each employee
+
     private String name;
     private int id;
     private int skillLevel;
@@ -15,24 +19,26 @@ public abstract class Employee {
         this.onSchedule = onSchedule;
         this.working = false;
         this.taskManager = new EmployeeTaskManager();
+        //employee constructor to add new employee data
     }
 
+    //getters and setters for employee attritbutes
     public void setName(String name) {
-		this.name = name;
-	}
-    
+        this.name = name;
+    }
+
     public String getName(){
         return name;
     }
 
     public void setId(int id) {
-		this.id = id;
-	}
-   
+        this.id = id;
+    }
+
     public int getId(){
         return id;
     }
-    
+
     public int getSkillLevel(){
         return skillLevel;
     }
@@ -50,24 +56,27 @@ public abstract class Employee {
     }
     
     public boolean isOnSchedule() {
-		return onSchedule;
-	}
-	
-	public void setOnSchedule(boolean onSchedule) {
-		this.onSchedule = onSchedule;
-	}
+        return onSchedule;
+    }
 
-    private EmployeeTaskManager taskManager;
-    
+    public void setOnSchedule(boolean onSchedule) {
+        this.onSchedule = onSchedule;
+    }
+
+    private EmployeeTaskManager taskManager; //to keep track of employee tasks
+
     public void addTask(Task task) {
-		taskManager.addTask(task);
-	}
+        taskManager.addTask(task);
+        //add a task to an employee
+    }
 
-	public void removeTask(Task task) {
-		taskManager.removeTask(task);
-	}
-	
-	public boolean hasTasks() {
-		return !taskManager.getTasks().isEmpty();
-	}
+    public void removeTask(Task task) {
+        taskManager.removeTask(task);
+        //delete a task from an employee
+    }
+
+    public boolean hasTasks() {
+        return !taskManager.getTasks().isEmpty();
+        //returns if an employee has assigned tasks
+    }
 }

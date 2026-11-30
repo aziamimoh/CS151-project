@@ -8,8 +8,10 @@ public class EmployeeImp extends Employee{
         super(name, id, skillLevel, working);
     }
  
-	// change only the super attributes
-	
+    // change only the super attributes
+    //child class for employee, changes super attributes 
+    //this class allows for easy extendability if we add in different employee types in the future
+
     @Override 
     public String getName() {
         return super.getName();
@@ -39,13 +41,8 @@ public class EmployeeImp extends Employee{
     public void setWorking(boolean working) {
         super.setWorking(working);
     }
-    
 
     public EmployeeTaskManager getTaskManager() {
         return taskManager;
     }
-
-
-
-    
 }

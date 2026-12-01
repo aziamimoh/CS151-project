@@ -79,4 +79,8 @@ public abstract class Employee {
         return !taskManager.getTasks().isEmpty();
         //returns if an employee has assigned tasks
     }
+    
+    public EmployeeTaskManager getTaskManager() {
+		return taskManager;
+	}
 }

@@ -182,7 +182,7 @@ public class TaskImp implements Task {
         currentState.completeTask(this);
     }
 
-    // getting list of total assigned employees
+    // getting list of assigned employees to this task 
     @Override
     public List<Employee> getAssignedEmployees() {
         return new ArrayList<>(employees);

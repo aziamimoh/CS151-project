@@ -8,19 +8,20 @@ public class AssignedState implements TaskState {
     }
 
     @Override
-    public void doTask(TaskImp task, Employee employee) {
-        // verify that this employee is assigned and available to work
-        if (employee != null
-                && task.hasAssignedEmployee(employee)
-                && !employee.isWorking()) {
+	public void doTask(TaskImp task, Employee employee) {
+		// verify that this employee is assigned, scheduled, and available
+		if (employee != null
+				&& task.hasAssignedEmployee(employee)
+				&& employee.isOnSchedule()
+				&& !employee.isWorking()) {
 
-            // employee begins working
-            employee.setWorking(true);
+			// employee begins working
+			employee.setWorking(true);
 
-            // change task state
-            task.changeState(task.getInProgressState());
-        }
-    }
+			// change task state
+			task.changeState(task.getInProgressState());
+		}
+	}
 
     @Override
     public void completeTask(TaskImp task) {

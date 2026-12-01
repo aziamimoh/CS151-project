@@ -31,12 +31,12 @@ public class App extends Application {
         // Shared employees
         List<Employee> employees = new ArrayList<>();
 
-        Employee alice = new EmployeeImp("Alice", 101, 3, false);
-        Employee tyler = new EmployeeImp("Tyler", 102, 2, false);
-        Employee grace = new EmployeeImp("Grace", 103, 2, false);
-        Employee olivia = new EmployeeImp("Olivia", 104, 4, false);
-        Employee ethan = new EmployeeImp("Ethan", 105, 1, false);
-        Employee mia = new EmployeeImp("Mia", 106, 3, false);
+        Employee alice = new EmployeeImp("Alice", 101, 3, true);
+        Employee tyler = new EmployeeImp("Tyler", 102, 2, true);
+        Employee grace = new EmployeeImp("Grace", 103, 2, true);
+        Employee olivia = new EmployeeImp("Olivia", 104, 4, true);
+        Employee ethan = new EmployeeImp("Ethan", 105, 1, true);
+        Employee mia = new EmployeeImp("Mia", 106, 3, true);
 
         employees.add(alice);
         employees.add(tyler);

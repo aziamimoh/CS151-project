@@ -38,10 +38,14 @@ public class EmployeeDashboard extends Application {
 		if (employees == null) {
 			throw new IllegalArgumentException("Employees cannot be null");
 		}
-    
+
 		sourceEmployees = employees;
-		this.employees.setAll(employees);
-    }
+		this.employees.setAll(getEmployeesForDisplay(employees));
+	}
+
+	static List<Employee> getEmployeesForDisplay(List<Employee> employees) {
+		return new ArrayList<>(employees);
+	}
 
     @Override
     public void start(Stage stage) {
@@ -438,5 +442,9 @@ public class EmployeeDashboard extends Application {
 			this.skillLevel = skillLevel;
 			this.working = working;
 		}
+	}
+	
+	List<Employee> getDisplayedEmployees() {
+		return filtered;
 	}
 }

@@ -2,15 +2,13 @@ package com.example;
 
 public class EmployeeImp extends Employee{
 
-    private EmployeeTaskManager taskManager;
-
-    public EmployeeImp(String name, int id, int skillLevel, boolean working){
-        super(name, id, skillLevel, working);
+    public EmployeeImp(String name, int id, int skillLevel, boolean onSchedule){
+        super(name, id, skillLevel, onSchedule);
     }
  
     // change only the super attributes
-    //child class for employee, changes super attributes 
-    //this class allows for easy extendability if we add in different employee types in the future
+    // child class for employee, changes super attributes 
+    // this class allows for easy extendability if we add in different employee types in the future
 
     @Override 
     public String getName() {
@@ -33,16 +31,17 @@ public class EmployeeImp extends Employee{
     }
 
     @Override 
-    public boolean isWorking(){
-        return super.isWorking();
+    public boolean isOnSchedule(){
+        return super.isOnSchedule();
     }
 
     @Override
-    public void setWorking(boolean working) {
-        super.setWorking(working);
+    public void setOnSchedule(boolean onSchedule) {
+        super.setOnSchedule(onSchedule);
     }
 
-    public EmployeeTaskManager getTaskManager() {
-        return taskManager;
-    }
+    @Override
+	public EmployeeTaskManager getTaskManager() {
+		return super.getTaskManager();
+	}
 }

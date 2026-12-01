@@ -310,4 +310,29 @@ private InventoryItem findWrapper(Item item) {
 
   return null;
 }
+
+// removes an item from the inventory
+@Override
+public boolean removeFromInventory(String itemName) {
+    if (itemName == null || itemName.isBlank()) {
+        return false;
+    }
+
+    Item item = searchByName(itemName);
+
+    if (item == null) {
+        return false;
+    }
+
+    InventoryItem wrapper = findWrapper(item);
+
+    stock.remove(item);
+
+    if (wrapper != null) {
+        observableItems.remove(wrapper);
+    }
+
+    return true;
+}
+
 }

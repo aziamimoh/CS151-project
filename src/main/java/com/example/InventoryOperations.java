@@ -25,4 +25,6 @@ public interface InventoryOperations {
     List<Item> getItems();
 
     int size();
+    
+    boolean removeFromInventory(String itemName);
 }

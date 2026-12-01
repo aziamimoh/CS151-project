@@ -2,6 +2,7 @@ package com.example;
 
 import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.SimpleIntegerProperty;
+import javafx.beans.property.ReadOnlyIntegerProperty;
 
 
   //Presentation wrapper for JavaFX TableView bindings and Iterator traversal.
@@ -49,7 +50,7 @@ public class InventoryItem {
         quantity.set(qty);
     }
 
-    public IntegerProperty quantityProperty() {
+    public ReadOnlyIntegerProperty quantityProperty() {
         return quantity;
     }
 
